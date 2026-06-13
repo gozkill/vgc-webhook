@@ -9,7 +9,7 @@ export default async function handler(req, res) {
 
   try {
     // Hacemos el POST a tu repositorio específico
-    const response = await fetch('https://api.github.com/repos/gozkill/vgc_champs_data/issues', {
+    const response = await fetch('https://api.github.com/repos/gozkill/vgc_champs_data/dispatches', {
       method: 'POST',
       headers: {
         'Accept': 'application/vnd.github+json',
