@@ -12,9 +12,10 @@ export default async function handler(req, res) {
     const response = await fetch('https://api.github.com/repos/gozkill/vgc_champs_data/dispatches', {
       method: 'POST',
       headers: {
-        'Accept': 'application/vnd.github.v3+json',
+        'Accept': 'application/vnd.github+json',
         'Authorization': `Bearer ${GITHUB_TOKEN}`,
         'Content-Type': 'application/json',
+        'User-Agent': 'VGC-Champs-Webhook-Proxy'
       },
       body: JSON.stringify({
         event_type: 'wiki_suggestion', // Este es el nombre que despierta tu Action
@@ -22,7 +23,10 @@ export default async function handler(req, res) {
       })
     });
 
-    if (!response.ok) throw new Error('Error de comunicación con GitHub API');
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => 'No response body');
+      throw new Error(`Error de comunicación con GitHub API (Status ${response.status}): ${errorText}`);
+    }
 
     return res.status(200).json({ success: true, message: 'Action disparada en GitHub con éxito' });
   } catch (error) {
